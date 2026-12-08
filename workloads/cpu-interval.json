@@ -1,0 +1,72 @@
+{
+  "periodUs": 1000,
+  "nowUs": 850,
+  "groups": [
+    {
+      "id": "ink",
+      "quotaUs": 350,
+      "spentUs": 200
+    },
+    {
+      "id": "catalog",
+      "quotaUs": 300,
+      "spentUs": 300
+    },
+    {
+      "id": "ui",
+      "quotaUs": 300,
+      "spentUs": 150
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pen",
+      "group": "ink",
+      "deadlineUs": 990,
+      "remainingUs": 30,
+      "waits": {
+        "resource": "doc",
+        "offerUs": 90
+      }
+    },
+    {
+      "id": "index",
+      "group": "catalog",
+      "deadlineUs": 1300,
+      "remainingUs": 35,
+      "waits": {
+        "resource": "cache",
+        "offerUs": 20
+      }
+    },
+    {
+      "id": "sweep",
+      "group": "catalog",
+      "deadlineUs": 1600,
+      "remainingUs": 60
+    },
+    {
+      "id": "layer",
+      "group": "ui",
+      "deadlineUs": 995,
+      "remainingUs": 55
+    }
+  ],
+  "resources": [
+    {
+      "id": "doc",
+      "owner": "index"
+    },
+    {
+      "id": "cache",
+      "owner": "sweep"
+    }
+  ],
+  "service": [
+    {
+      "task": "layer",
+      "reservedUs": 55,
+      "expires": 995
+    }
+  ]
+}
